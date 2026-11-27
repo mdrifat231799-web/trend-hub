@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Trend Hub Admin</title>
+<style>
+:root{
+  --bg:#F4F5F9;--card:#fff;--ink:#14161D;--muted:#5D6275;--line:#E1E3EC;
+  --accent:#2B3FD6;--accent-ink:#fff;--good:#0E8A4B;--bad:#C62839;--warn:#FFF4D6;
+  --f:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali","Hind Siliguri",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0C0F1E;--card:#151A30;--ink:#EEF0FA;--muted:#9AA0BA;--line:#262C4A;--accent:#8C9AFF;--accent-ink:#0C0F1E;--good:#2FBF71;--bad:#FF6B75;--warn:#3A3216}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:860px;margin:0 auto;padding:1rem 16px 5rem}
+.narrow{max-width:520px;padding-top:2.5rem}
+h1{font-size:1.5rem;margin:0 0 .25rem}
+h2{font-size:1.1rem;margin:0 0 .75rem}
+.lead{color:var(--muted);margin:0 0 1.25rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem;margin-bottom:1rem}
+label{display:block;font-weight:600;font-size:.92rem;margin:.85rem 0 .3rem}
+label small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=number],input[type=password],select,textarea{width:100%;padding:.65rem .75rem;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+textarea{min-height:4.2rem;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:2.75rem;padding:.55rem 1.1rem;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.btn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
+.btn.sm{min-height:2.2rem;padding:.3rem .7rem;font-size:.88rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.top .in{max-width:860px;margin:0 auto;padding:.6rem 16px;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.top b{flex:1;font-size:1.05rem}
+.top a{color:var(--accent);font-weight:600;text-decoration:none;font-size:.92rem}
+.tabs{display:flex;gap:.5rem;margin:.25rem 0 1rem}
+.tabs button{flex:1;min-height:2.8rem;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700}
+.tabs button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.list{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:64px 1fr;gap:.75rem;padding:.8rem;border:1px solid var(--line);background:var(--card);border-radius:14px;margin-bottom:.7rem}
+.item .th{width:64px;height:72px;border-radius:10px;object-fit:cover;background:var(--bg)}
+.item.so .th{filter:grayscale(1);opacity:.6}
+.meta{min-width:0}
+.meta b{display:block;overflow-wrap:anywhere}
+.meta .sub{color:var(--muted);font-size:.9rem}
+.meta s{margin-left:.3rem}
+.pill{display:inline-block;padding:.05rem .5rem;border-radius:99px;font-size:.75rem;font-weight:700;background:var(--bg);border:1px solid var(--line);margin-right:.3rem}
+.pill.so{background:var(--bad);color:#fff;border-color:transparent}
+.btns{grid-column:1/-1;display:flex;gap:.45rem;flex-wrap:wrap}
+.hint{font-size:.86rem;color:var(--muted)}
+.err{color:var(--bad);font-weight:600;margin-top:.7rem;white-space:pre-wrap}
+.note{background:var(--warn);border-radius:10px;padding:.6rem .8rem;font-size:.9rem;margin-top:.8rem}
+.vars{display:grid;gap:.6rem}
+.var{display:grid;grid-template-columns:minmax(0,1fr) 2.6rem;gap:.55rem;align-items:start;padding:.7rem;border:1px dashed var(--line);border-radius:12px}
+.var>*{min-width:0}
+.var .r1{display:grid;grid-template-columns:minmax(0,1fr) 3rem;gap:.5rem}
+.var input[type=color]{width:100%;height:2.6rem;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.var .r2{grid-column:1/-1;display:flex;gap:.6rem;align-items:center}
+.var .cfile{flex:1;min-width:0;max-width:100%;font-size:.88rem}
+.var .prev{flex:none;width:56px;height:64px;border-radius:8px;object-fit:cover;border:1px solid var(--line)}
+.var .rmv{min-height:2.6rem;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+.preview{margin-top:.6rem;font-weight:700;color:var(--good)}
+.check{display:flex;align-items:center;gap:.55rem;font-weight:600;margin-top:.9rem}
+.check input{width:1.2rem;height:1.2rem}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(8,10,22,.6);display:grid;place-items:center;padding:16px}
+.ov .box{background:var(--card);border-radius:16px;padding:1.2rem;max-width:520px;width:100%;max-height:92vh;overflow:auto}
+.ov.busy .box{text-align:center;font-weight:600}
+.spin{width:34px;height:34px;border:4px solid var(--line);border-top-color:var(--accent);border-radius:50%;margin:0 auto .8rem;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%) translateY(150%);background:#14161D;color:#fff;padding:.7rem 1.1rem;border-radius:12px;font-weight:600;transition:transform .25s;z-index:30;max-width:92vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}#toast{transition:none}}
+ol{padding-left:1.2rem}
+li{margin:.3rem 0}
+summary{cursor:pointer;font-weight:700}
+code{background:var(--bg);padding:.05rem .35rem;border-radius:6px;font-size:.9em}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status"></div>
+<script>
+(function(){
+'use strict';
+
+var OWNER='mdrifat231799-web',REPO='trend-hub',BRANCH='main';
+var SITE='https://mdrifat231799-web.github.io/trend-hub/';
+var TOKEN_KEY='th-admin-token';
+var TYPES={hoodies:'Hoodies',sweatshirts:'Sweatshirts',shackets:'Shackets',polo:'Polo Shirts',jeans:'Jeans'};
+var TAGS=['New','Trending','Best Seller','Hot'];
+
+var token='';
+try{token=localStorage.getItem(TOKEN_KEY)||''}catch(e){}
+var products=[];
+var view='login';
+var app=document.getElementById('app');
+
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function clean(s){return String(s||'').replace(/["<>]/g,'').replace(/\s+/g,' ').trim()}
+function tk(n){return '৳'+Number(n).toLocaleString('en-IN')}
+function slug(s){return (String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'item').slice(0,30)}
+
+var tt;
+function toast(msg){
+  var t=$('#toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},3200);
+}
+
+/* ---------- GitHub API ---------- */
+function api(path,opt){
+  opt=opt||{};
+  var h={'Authorization':'Bearer '+token,'Accept':opt.raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+  if(opt.body)h['Content-Type']='application/json';
+  return fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+path,{
+    method:opt.method||'GET',headers:h,cache:'no-store',
+    body:opt.body?JSON.stringify(opt.body):undefined
+  }).then(function(r){
+    if(r.ok)return opt.raw?r.text():r.json();
+    return r.text().then(function(t){
+      var m='';try{m=JSON.parse(t).message||''}catch(e){m=t.slice(0,160)}
+      if(r.status===401)throw new Error('টোকেন ঠিক নেই বা মেয়াদ শেষ হয়ে গেছে। নতুন টোকেন দিন।');
+      if(r.status===403||r.status===404)throw new Error('এই টোকেনের trend-hub রিপোতে "Contents: Read and write" অনুমতি নেই।\n('+r.status+': '+m+')');
+      throw new Error('GitHub error '+r.status+': '+m);
+    });
+  });
+}
+function loadProducts(){
+  return api('/contents/products.json?ref='+BRANCH,{raw:true}).then(function(t){
+    var l=JSON.parse(t);if(!Array.isArray(l))throw new Error('products.json ঠিক নেই');return l;
+  });
+}
+function serialize(list){return '[\n'+list.map(function(p){return JSON.stringify(p)}).join(',\n')+'\n]\n'}
+
+/* one commit containing every changed file (images + products.json) */
+async function commitFiles(files,message){
+  var ref=await api('/git/ref/heads/'+BRANCH);
+  var base=ref.object.sha;
+  var c=await api('/git/commits/'+base);
+  var entries=[];
+  for(var i=0;i<files.length;i++){
+    var f=files[i];
+    if(f.del){entries.push({path:f.path,mode:'100644',type:'blob',sha:null});continue}
+    var b=await api('/git/blobs',{method:'POST',body:{content:f.content,encoding:f.encoding}});
+    entries.push({path:f.path,mode:'100644',type:'blob',sha:b.sha});
+  }
+  var t=await api('/git/trees',{method:'POST',body:{base_tree:c.tree.sha,tree:entries}});
+  var nc=await api('/git/commits',{method:'POST',body:{message:message,tree:t.sha,parents:[base]}});
+  await api('/git/refs/heads/'+BRANCH,{method:'PATCH',body:{sha:nc.sha}});
+}
+
+/* ---------- images ---------- */
+function toJpegBase64(file,max){
+  return new Promise(function(res,rej){
+    var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){
+      var w=img.naturalWidth,h=img.naturalHeight,s=Math.min(1,max/Math.max(w,h));
+      var c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);
+      var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+      x.drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);
+      res(c.toDataURL('image/jpeg',0.86).split(',')[1]);
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('একটা ছবি খোলা যায়নি। JPG বা PNG ছবি দিন।'))};
+    img.src=url;
+  });
+}
+
+/* ---------- busy overlay ---------- */
+function busy(msg){
+  var o=$('#busy');
+  if(!msg){if(o)o.remove();return}
+  if(!o){o=document.createElement('div');o.id='busy';o.className='ov busy';o.innerHTML='<div class="box"><div class="spin"></div><div id="busyMsg"></div></div>';document.body.appendChild(o)}
+  $('#busyMsg').textContent=msg;
+}
+
+/* ---------- views ---------- */
+function render(){
+  if(view==='login')return renderLogin();
+  var h='<header class="top"><div class="in"><b>Trend Hub Admin</b><a href="'+SITE+'" target="_blank" rel="noopener">সাইট দেখুন ↗</a><button class="btn sm" data-a="logout">Logout</button></div></header>'
+   +'<main class="wrap"><nav class="tabs"><button data-a="view" data-v="list" aria-pressed="'+(view==='list')+'">প্রোডাক্ট ('+products.length+')</button>'
+   +'<button data-a="view" data-v="add" aria-pressed="'+(view==='add')+'">+ নতুন প্রোডাক্ট</button></nav>'
+   +'<div id="view"></div></main>';
+  app.innerHTML=h;
+  if(view==='list')renderList();else renderAdd();
+}
+
+function renderLogin(){
+  app.innerHTML='<main class="wrap narrow"><h1>Trend Hub Admin</h1><p class="lead">নতুন প্রোডাক্ট যোগ করার প্যানেল। শুধু মালিকের জন্য।</p>'
+  +'<section class="card"><label for="tok">GitHub অ্যাক্সেস টোকেন</label>'
+  +'<input id="tok" type="password" autocomplete="off" placeholder="github_pat_..." spellcheck="false">'
+  +'<p class="hint">টোকেন শুধু এই ফোন/ব্রাউজারে থাকবে। কোনো সার্ভারে যাবে না।</p>'
+  +'<p><button class="btn pri" data-a="connect">Connect</button></p><div id="err" class="err"></div></section>'
+  +'<details class="card"><summary>টোকেন কীভাবে বানাবেন? (একবারই লাগবে)</summary><ol>'
+  +'<li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">এই লিংকে</a> যান (GitHub-এ লগইন থাকতে হবে)।</li>'
+  +'<li><b>Token name:</b> <code>trend-hub-admin</code>। <b>Expiration:</b> সর্বোচ্চ মেয়াদ দিন।</li>'
+  +'<li><b>Repository access</b> থেকে <b>Only select repositories</b> বেছে শুধু <code>trend-hub</code> দিন।</li>'
+  +'<li><b>Permissions → Repository permissions → Contents</b> এ <b>Read and write</b> দিন।</li>'
+  +'<li><b>Generate token</b> চাপুন, তারপর টোকেনটা কপি করে ওপরের ঘরে বসান।</li></ol>'
+  +'<p class="note">টোকেন কাউকে দেবেন না। ফোন হারালে বা সন্দেহ হলে GitHub থেকে টোকেনটা Delete করে দিন।</p></details></main>';
+  if(token)$('#tok').value=token;
+}
+
+function img(src){return esc(src)}
+function renderList(){
+  var v=$('#view');
+  if(!products.length){v.innerHTML='<div class="card">কোনো প্রোডাক্ট নেই।</div>';return}
+  v.innerHTML='<ul class="list">'+products.map(function(p){
+    var th=p.cols&&p.cols[0]?p.cols[0][2]:'';
+    return '<li class="item'+(p.soldout?' so':'')+'"><img class="th" src="'+img(th)+'" alt="" data-raw="https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/'+BRANCH+'/'+img(th)+'">'
+    +'<div class="meta"><b>'+esc(p.name)+'</b><div class="sub">'+esc(TYPES[p.type]||p.type)+' · <strong>'+tk(p.price)+'</strong>'+(p.old?'<s>'+tk(p.old)+'</s> · ছাড় '+tk(p.old-p.price):'')+'</div>'
+    +'<div style="margin-top:.25rem">'+(p.tag?'<span class="pill">'+esc(p.tag)+'</span>':'')+(p.soldout?'<span class="pill so">Sold out</span>':'')+'<span class="pill">'+p.cols.length+' রঙ</span></div></div>'
+    +'<div class="btns"><button class="btn sm" data-a="edit" data-id="'+p.id+'">Edit</button>'
+    +'<button class="btn sm" data-a="so" data-id="'+p.id+'">'+(p.soldout?'আবার Stock এ আনুন':'Sold out করুন')+'</button>'
+    +'<button class="btn sm danger" data-a="del" data-id="'+p.id+'">Delete</button></div></li>';
+  }).join('')+'</ul>';
+  $$('img.th',v).forEach(function(im){im.addEventListener('error',function(){var r=im.getAttribute('data-raw');if(r&&im.src!==r)im.src=r},{once:true})});
+}
+
+var colorCount=0;
+function varRow(name,hex){
+  colorCount++;
+  return '<div class="var"><div class="r1"><input type="text" class="cname" placeholder="রঙের নাম, যেমন Black" value="'+esc(name||'')+'" maxlength="30">'
+  +'<input type="color" class="chex" value="'+(hex||'#14161D')+'" aria-label="রঙ"></div>'
+  +'<button type="button" class="rmv" data-a="rmvar" aria-label="এই রঙ বাদ দিন">✕</button>'
+  +'<div class="r2"><input type="file" class="cfile" accept="image/*"><img class="prev" alt="" hidden></div></div>';
+}
+function typeOptions(sel){return Object.keys(TYPES).map(function(k){return '<option value="'+k+'"'+(k===sel?' selected':'')+'>'+TYPES[k]+'</option>'}).join('')}
+function renderAdd(){
+  colorCount=0;
+  $('#view').innerHTML='<form id="addForm" class="card" novalidate><h2>নতুন প্রোডাক্ট</h2>'
+  +'<label for="f_name">প্রোডাক্টের নাম *</label><input id="f_name" type="text" maxlength="80" placeholder="যেমন: Money Sweatshirt">'
+  +'<label for="f_type">ক্যাটাগরি *</label><select id="f_type">'+typeOptions('hoodies')+'</select>'
+  +'<div class="row2"><div><label for="f_price">দাম (৳) *</label><input id="f_price" type="number" inputmode="numeric" min="1" placeholder="549"></div>'
+  +'<div><label for="f_disc">ছাড় (৳) <small>(না থাকলে ফাঁকা)</small></label><input id="f_disc" type="number" inputmode="numeric" min="0" placeholder="299"></div></div>'
+  +'<div id="f_prev" class="preview" hidden></div>'
+  +'<div class="row2"><div><label for="f_tag">ট্যাগ</label><input id="f_tag" type="text" list="tags" maxlength="16" placeholder="New"><datalist id="tags">'+TAGS.map(function(t){return '<option value="'+t+'">'}).join('')+'</datalist></div>'
+  +'<div><label for="f_sz">সাইজ</label><select id="f_sz"><option value="top">M, L, XL, XXL</option><option value="waist">28, 30, 32, 34, 36</option></select></div></div>'
+  +'<label for="f_note">ছোট বিবরণ</label><input id="f_note" type="text" maxlength="120" placeholder="Premium quality, premium fabrics">'
+  +'<label>রঙ ও ছবি * <small>(প্রতি রঙের জন্য একটা ছবি)</small></label><div class="vars" id="vars">'+varRow('Black','#14161D')+'</div>'
+  +'<p><button type="button" class="btn sm" data-a="addvar">+ আরেকটা রঙ</button></p>'
+  +'<label class="check"><input type="checkbox" id="f_top" checked> সবার উপরে দেখান</label>'
+  +'<p><button type="submit" class="btn pri" style="width:100%;margin-top:.6rem">সেভ করুন ও সাইটে দিন</button></p><div id="err" class="err"></div></form>';
+  updatePreview();
+}
+function updatePreview(){
+  var p=Number($('#f_price')&&$('#f_price').value),d=Number($('#f_disc')&&$('#f_disc').value)||0,el=$('#f_prev');
+  if(!el)return;
+  if(p>0&&d>0){el.hidden=false;el.textContent='সাইটে দেখাবে: '+tk(p)+' (কাটা দাম '+tk(p+d)+') · Save '+tk(d)}
+  else el.hidden=true;
+}
+
+function openEdit(id){
+  var p=products.filter(function(x){return x.id===id})[0];if(!p)return;
+  var o=document.createElement('div');o.className='ov';o.id='editOv';
+  o.innerHTML='<form class="box" id="editForm" novalidate><h2>Edit: '+esc(p.name)+'</h2>'
+  +'<label for="e_name">নাম</label><input id="e_name" type="text" maxlength="80" value="'+esc(p.name)+'">'
+  +'<label for="e_type">ক্যাটাগরি</label><select id="e_type">'+typeOptions(p.type)+'</select>'
+  +'<div class="row2"><div><label for="e_price">দাম (৳)</label><input id="e_price" type="number" inputmode="numeric" min="1" value="'+p.price+'"></div>'
+  +'<div><label for="e_disc">ছাড় (৳)</label><input id="e_disc" type="number" inputmode="numeric" min="0" value="'+(p.old?p.old-p.price:'')+'"></div></div>'
+  +'<label for="e_tag">ট্যাগ</label><input id="e_tag" type="text" list="tags" maxlength="16" value="'+esc(p.tag||'')+'"><datalist id="tags">'+TAGS.map(function(t){return '<option value="'+t+'">'}).join('')+'</datalist>'
+  +'<label for="e_note">ছোট বিবরণ</label><input id="e_note" type="text" maxlength="120" value="'+esc(p.note||'')+'">'
+  +'<label class="check"><input type="checkbox" id="e_so"'+(p.soldout?' checked':'')+'> Sold out</label>'
+  +'<div id="eerr" class="err"></div>'
+  +'<div style="display:flex;gap:.5rem;margin-top:1rem"><button type="button" class="btn" data-a="editcancel" style="flex:1">বাতিল</button><button type="submit" class="btn pri" style="flex:2" data-id="'+p.id+'">সেভ করুন</button></div></form>';
+  document.body.appendChild(o);
+  $('#e_name',o).focus();
+}
+
+/* ---------- actions ---------- */
+async function refresh(){products=await loadProducts()}
+
+async function doConnect(){
+  var t=($('#tok').value||'').trim(),err=$('#err');err.textContent='';
+  if(!t){err.textContent='টোকেনটা বসান।';return}
+  token=t;busy('চেক করা হচ্ছে…');
+  try{
+    await api('');await refresh();
+    try{localStorage.setItem(TOKEN_KEY,token)}catch(e){}
+    view='list';render();
+  }catch(e){token='';err.textContent=e.message}
+  busy();
+}
+
+async function doAdd(){
+  var err=$('#err');err.textContent='';
+  var name=clean($('#f_name').value),type=$('#f_type').value,price=Math.round(Number($('#f_price').value)),disc=Math.round(Number($('#f_disc').value)||0);
+  var tag=clean($('#f_tag').value),sz=$('#f_sz').value,note=clean($('#f_note').value);
+  if(!name){err.textContent='প্রোডাক্টের নাম দিন।';return}
+  if(!(price>0)){err.textContent='দাম দিন।';return}
+  if(disc<0){err.textContent='ছাড় ঠিক নেই।';return}
+  var rows=$$('.var'),vars=[];
+  for(var i=0;i<rows.length;i++){
+    var cn=clean($('.cname',rows[i]).value),f=$('.cfile',rows[i]).files[0];
+    if(!cn){err.textContent='প্রতিটা রঙের নাম দিন।';return}
+    if(!f){err.textContent='"'+cn+'" রঙের ছবি বাছুন।';return}
+    vars.push({name:cn,hex:$('.chex',rows[i]).value,file:f});
+  }
+  if(!vars.length){err.textContent='অন্তত একটা রঙ ও ছবি লাগবে।';return}
+  try{
+    busy('ছবি তৈরি হচ্ছে…');
+    var list=await loadProducts();
+    var id=list.reduce(function(m,p){return Math.max(m,p.id)},0)+1;
+    var ts=Date.now().toString(36),files=[],cols=[];
+    for(var j=0;j<vars.length;j++){
+      var b64=await toJpegBase64(vars[j].file,1400);
+      var path='img/'+slug(name)+'-'+slug(vars[j].name)+'-'+ts+(j?'-'+j:'')+'.jpg';
+      files.push({path:path,content:b64,encoding:'base64'});
+      cols.push([vars[j].name,vars[j].hex.toUpperCase(),path]);
+    }
+    var p={id:id,name:name,type:type,price:price};
+    if(disc>0)p.old=price+disc;
+    if(tag)p.tag=tag;
+    p.sz=sz;p.note=note;p.cols=cols;
+    if($('#f_top').checked)list.unshift(p);else list.push(p);
+    files.push({path:'products.json',content:serialize(list),encoding:'utf-8'});
+    busy('সেভ হচ্ছে…');
+    await commitFiles(files,'Add product: '+name);
+    products=list;view='list';render();
+    toast('সেভ হয়েছে! সাইটে আসতে ১-২ মিনিট লাগবে।');
+  }catch(e){err.textContent=e.message}
+  busy();
+}
+
+async function mutate(fn,msg,okMsg){
+  busy('সেভ হচ্ছে…');
+  try{
+    var list=await loadProducts();
+    var r=fn(list);
+    var files=[{path:'products.json',content:serialize(r.list),encoding:'utf-8'}].concat(r.extra||[]);
+    await commitFiles(files,msg);
+    products=r.list;render();
+    toast(okMsg||'সেভ হয়েছে! সাইটে আসতে ১-২ মিনিট লাগবে।');
+    return true;
+  }catch(e){toast(e.message.split('\n')[0]);return false}
+  finally{busy()}
+}
+
+function doToggleSoldOut(id){
+  var p=products.filter(function(x){return x.id===id})[0];if(!p)return;
+  var to=!p.soldout;
+  mutate(function(list){
+    var q=list.filter(function(x){return x.id===id})[0];if(!q)throw new Error('প্রোডাক্টটা আর নেই');
+    if(to)q.soldout=true;else delete q.soldout;
+    return {list:list};
+  },(to?'Mark sold out: ':'Back in stock: ')+p.name);
+}
+function doDelete(id){
+  var p=products.filter(function(x){return x.id===id})[0];if(!p)return;
+  if(!confirm('"'+p.name+'" মুছে ফেলবেন? এটা আর ফেরানো যাবে না।'))return;
+  mutate(function(list){
+    var rest=list.filter(function(x){return x.id!==id});
+    var used={};rest.forEach(function(x){x.cols.forEach(function(c){used[c[2]]=1})});
+    var extra=p.cols.filter(function(c){return !used[c[2]]}).map(function(c){return {path:c[2],del:true}});
+    return {list:rest,extra:extra};
+  },'Delete product: '+p.name,'মুছে ফেলা হয়েছে।');
+}
+async function doEditSave(id){
+  var err=$('#eerr');err.textContent='';
+  var name=clean($('#e_name').value),price=Math.round(Number($('#e_price').value)),disc=Math.round(Number($('#e_disc').value)||0);
+  if(!name){err.textContent='নাম দিন।';return}
+  if(!(price>0)){err.textContent='দাম দিন।';return}
+  if(disc<0){err.textContent='ছাড় ঠিক নেই।';return}
+  var type=$('#e_type').value,tag=clean($('#e_tag').value),note=clean($('#e_note').value),so=$('#e_so').checked;
+  var ok=await mutate(function(list){
+    var q=list.filter(function(x){return x.id===id})[0];if(!q)throw new Error('প্রোডাক্টটা আর নেই');
+    q.name=name;q.type=type;q.price=price;
+    if(disc>0)q.old=price+disc;else delete q.old;
+    if(tag)q.tag=tag;else delete q.tag;
+    q.note=note;
+    if(so)q.soldout=true;else delete q.soldout;
+    if(type==='jeans'&&q.sz!=='waist')q.sz='waist';
+    return {list:list};
+  },'Edit product: '+name);
+  if(ok){var o=$('#editOv');if(o)o.remove()}
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-a]');if(!el)return;
+  var a=el.getAttribute('data-a'),id=Number(el.getAttribute('data-id'));
+  if(a==='connect')doConnect();
+  else if(a==='logout'){try{localStorage.removeItem(TOKEN_KEY)}catch(x){}token='';products=[];view='login';render()}
+  else if(a==='view'){view=el.getAttribute('data-v');render()}
+  else if(a==='edit')openEdit(id);
+  else if(a==='editcancel'){var o=$('#editOv');if(o)o.remove()}
+  else if(a==='so')doToggleSoldOut(id);
+  else if(a==='del')doDelete(id);
+  else if(a==='addvar'){$('#vars').insertAdjacentHTML('beforeend',varRow('',  '#F3F1EA'))}
+  else if(a==='rmvar'){var rows=$$('.var');if(rows.length>1)el.closest('.var').remove();else toast('অন্তত একটা রঙ লাগবে')}
+});
+document.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(e.target.id==='addForm')doAdd();
+  else if(e.target.id==='editForm')doEditSave(Number($('#editForm button[type=submit]').getAttribute('data-id')));
+});
+document.addEventListener('input',function(e){if(e.target.id==='f_price'||e.target.id==='f_disc')updatePreview()});
+document.addEventListener('change',function(e){
+  if(e.target.classList&&e.target.classList.contains('cfile')){
+    var f=e.target.files[0],pv=e.target.parentNode.querySelector('.prev');
+    if(f&&pv){pv.src=URL.createObjectURL(f);pv.hidden=false}
+  }
+  if(e.target.id==='f_type'){$('#f_sz').value=e.target.value==='jeans'?'waist':'top'}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var o=$('#editOv');if(o)o.remove()}});
+
+/* ---------- start ---------- */
+(async function(){
+  if(!token){render();return}
+  busy('লোড হচ্ছে…');
+  try{await refresh();view='list'}catch(e){view='login'}
+  busy();render();
+  if(view==='login'){var er=$('#err');if(er)er.textContent='আবার Connect করুন।'}
+})();
+})();
+</script>
+</body>
+</html>

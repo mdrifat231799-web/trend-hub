@@ -170,6 +170,9 @@ section.blk{padding-block:clamp(1.4rem,3.5vw,2.6rem)}
 .tg{position:absolute;left:.55rem;top:.55rem;padding:.12rem .55rem;border-radius:6px;background:var(--hi);color:var(--hi-ink);font-size:.72rem;font-weight:700}
 .tg.off{background:var(--sale);color:#fff}
 .tg.second{top:2rem}
+.sold{position:absolute;right:.55rem;top:.55rem;z-index:2;padding:.12rem .55rem;border-radius:6px;background:#1B1F2A;color:#fff;font-size:.72rem;font-weight:700}
+.card.so .photo,.card.so .pbg{filter:grayscale(.85);opacity:.6}
+.cartbtn:disabled{opacity:.4;cursor:not-allowed}
 .wish{position:absolute;right:.45rem;top:.45rem;width:2.15rem;height:2.15rem;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--ink)}
 .wish .ic{width:18px;height:18px}
 .wish[aria-pressed="true"] .ic{fill:var(--sale);stroke:var(--sale)}
@@ -546,28 +549,7 @@ footer .about{color:var(--foot-muted);max-width:21rem}
   var SIZES={top:['M','L','XL','XXL'],waist:['28','30','32','34','36']};
   var TYPES={hoodies:'Hoodies',sweatshirts:'Sweatshirts',shackets:'Shackets',polo:'Polo Shirts',jeans:'Jeans'};
   var GROUPS={};
-  var P=[
-    {id:1,name:'One Team One Dream Hoodie',type:'hoodies',price:749,old:999,tag:'Trending',sz:'top',note:'Premium fabric, premium quality',cols:[['Black','#14161D','img/hoodie-one-team.jpg']]},
-    {id:2,name:'Dimension Print Hoodie',type:'hoodies',price:749,old:999,tag:'Trending',sz:'top',note:'Premium fabric, premium quality',cols:[['Black','#14161D','img/hoodie-dimension.jpg']]},
-    {id:3,name:'Offline Graphic Hoodie',type:'hoodies',price:749,old:999,tag:'Trending',sz:'top',note:'Premium fabric, premium quality',cols:[['Black','#14161D','img/hoodie-offline.jpg']]},
-    {id:4,name:'Polo Collar Sweatshirt',type:'sweatshirts',price:949,old:1299,tag:'Trending',sz:'top',note:'Premium quality, trending style',cols:[['Black','#14161D','img/sweat-black.jpg'],['White','#F3F1EA','img/sweat-white.jpg']]},
-    {id:5,name:'Hooded Corduroy Shacket',type:'shackets',price:1049,old:1399,tag:'New',sz:'top',note:'Premium fabrics, top-notch quality',cols:[['Pink','#D07AA0','img/shacket-pink.jpg'],['Lavender','#B9A3E3','img/shacket-lavender.jpg']]},
-    {id:6,name:'Full Sleeve Striped Polo T-Shirt',type:'polo',price:549,old:799,sz:'top',note:'95% cotton, 5% Lycra',cols:[['Mint Green','#A8CDB0','img/polo-stripe-mint.jpg'],['Berry Pink','#B5305F','img/polo-stripe-berry.jpg'],['Black','#1B1F2A','img/polo-stripe-black.jpg']]},
-    {id:7,name:'Full Sleeve Contrast Collar Polo',type:'polo',price:549,old:799,tag:'Best Seller',sz:'top',note:'95% cotton, 5% Lycra',cols:[['Black & Cream','#1A1C22','img/polo-collar-black.jpg'],['Forest Green','#1F4D3F','img/polo-collar-green.jpg']]}
-,
-    {id:8,name:'Baggy Jeans',type:'jeans',price:649,old:899,tag:'New',sz:'waist',note:'Premium quality',cols:[['Black','#16181F','img/jeans-black.jpg'],['Grey Acid Wash','#6A6C74','img/jeans-grey.jpg'],['Light Blue','#9CC8EA','img/jeans-lightblue.jpg']]},
-    {id:9,name:'Aston Martin Boxy Drop Shoulder Hoodie',type:'hoodies',price:699,old:1000,tag:'New',sz:'top',note:'Boxy petan drop shoulder, premium quality',cols:[['Black','#14161D','img/boxy-aston-black.jpg']]},
-    {id:10,name:'Muslim Calligraphy Boxy Drop Shoulder Hoodie',type:'hoodies',price:699,old:1000,tag:'New',sz:'top',note:'Boxy petan drop shoulder, premium quality',cols:[['White','#F3F1EA','img/boxy-muslim-white.jpg']]},
-    {id:11,name:'Red Moon Boxy Drop Shoulder Hoodie',type:'hoodies',price:699,old:1000,tag:'New',sz:'top',note:'Boxy petan drop shoulder, premium quality',cols:[['Black','#14161D','img/boxy-moon-black.jpg']]},
-    {id:12,name:'Stitch Bros Boxy Drop Shoulder Hoodie',type:'hoodies',price:699,old:1000,tag:'New',sz:'top',note:'Boxy petan drop shoulder, premium quality',cols:[['White','#F3F1EA','img/boxy-stitch-white.jpg']]},
-    {id:13,name:'Ferrari Boxy Drop Shoulder Hoodie',type:'hoodies',price:699,old:1000,tag:'New',sz:'top',note:'Boxy petan drop shoulder, premium quality',cols:[['Black','#14161D','img/boxy-ferrari-black.jpg']]},
-    {id:14,name:'New York City Sweatshirt',type:'sweatshirts',price:549,old:848,tag:'New',sz:'top',note:'Premium quality, premium fabrics, premium finishing',cols:[['Black','#14161D','img/sweat-nyc-black.jpg']]},
-    {id:15,name:'Game Over Sweatshirt',type:'sweatshirts',price:549,old:848,tag:'New',sz:'top',note:'Premium quality, premium fabrics, premium finishing',cols:[['Black','#14161D','img/sweat-gameover-black.jpg']]},
-    {id:16,name:'Calligraphy Rug Print Sweatshirt',type:'sweatshirts',price:549,old:848,tag:'New',sz:'top',note:'Premium quality, premium fabrics, premium finishing',cols:[['Black','#14161D','img/sweat-calligraphy-black.jpg']]},
-    {id:17,name:'Silence Sweatshirt',type:'sweatshirts',price:549,old:848,tag:'New',sz:'top',note:'Premium quality, premium fabrics, premium finishing',cols:[['Black','#14161D','img/sweat-silence-black.jpg']]},
-    {id:18,name:'Money Sweatshirt',type:'sweatshirts',price:549,old:848,tag:'New',sz:'top',note:'Premium quality, premium fabrics, premium finishing',cols:[['Black','#14161D','img/sweat-money-black.jpg']]}
-  ];
-  var byId={};P.forEach(function(p){byId[p.id]=p});
+  var P=[],byId={};
 
   var SPECIAL={
     all:{label:'All Products',fn:function(){return true}},
@@ -576,10 +558,12 @@ footer .about{color:var(--foot-muted);max-width:21rem}
   var CHIPS=['all','hoodies','sweatshirts','shackets','polo','jeans'];
 
   var state={filter:'all',q:'',sort:'pop',cart:[],wish:[],sizes:{},colors:{}};
-  try{
-    state.cart=JSON.parse(localStorage.getItem('th-m-cart')||'[]').filter(function(l){return byId[l.id]});
-    state.wish=JSON.parse(localStorage.getItem('th-m-wish')||'[]').filter(function(id){return byId[id]});
-  }catch(e){}
+  function loadSaved(){
+    try{
+      state.cart=JSON.parse(localStorage.getItem('th-m-cart')||'[]').filter(function(l){return byId[l.id]&&!byId[l.id].soldout});
+      state.wish=JSON.parse(localStorage.getItem('th-m-wish')||'[]').filter(function(id){return byId[id]});
+    }catch(e){}
+  }
   function save(){try{localStorage.setItem('th-m-cart',JSON.stringify(state.cart));localStorage.setItem('th-m-wish',JSON.stringify(state.wish))}catch(e){}}
 
   function match(key,p){
@@ -613,27 +597,41 @@ footer .about{color:var(--foot-muted);max-width:21rem}
       return '<li><button class="nb" data-act="filter" data-key="'+it.key+'" data-nav="'+it.key+'">'+labelOf(it.key)+'</button></li>';
     }).join('');
   }
+  function tk(n){return '৳'+n.toLocaleString('en-IN')}
+  function minPrice(type){
+    var l=P.filter(function(x){return x.type===type&&!x.soldout});
+    if(!l.length)l=P.filter(function(x){return x.type===type});
+    return l.length?Math.min.apply(null,l.map(function(x){return x.price})):0;
+  }
+  /* preferred product by id, else the first product of that type */
+  function pick(id,type){
+    var p=byId[id];
+    if(p&&p.type===type)return p;
+    return P.filter(function(x){return x.type===type})[0]||null;
+  }
   function buildHero(){
     var tiles=[{id:2,key:'hoodies',t:'Hoodies'},{id:5,key:'shackets',t:'Shackets'},{id:7,key:'polo',t:'Polo Shirts'}];
     $('#heroTiles').innerHTML=tiles.map(function(t){
-      var p=byId[t.id];
-      return '<button class="ht" data-act="filter" data-key="'+t.key+'">'+photo(p.cols[0][2],p.name,true)+'<span class="tag"><span>'+t.t+'</span><b>From '+money(Math.min.apply(null,P.filter(function(x){return x.type===t.key}).map(function(x){return x.price})))+'</b></span></button>';
+      var p=pick(t.id,t.key);if(!p)return '';
+      return '<button class="ht" data-act="filter" data-key="'+t.key+'">'+photo(p.cols[0][2],p.name,true)+'<span class="tag"><span>'+t.t+'</span><b>From '+money(minPrice(t.key))+'</b></span></button>';
     }).join('');
   }
   function buildCats(){
     var cs=[['hoodies',1],['sweatshirts',4],['shackets',5],['polo',7],['jeans',8]];
     $('#cats').innerHTML=cs.map(function(c){
-      return '<button class="cat" data-act="filter" data-key="'+c[0]+'"><span class="circ" style="background-image:url(\''+byId[c[1]].cols[0][2]+'\')"></span>'+TYPES[c[0]]+'</button>';
+      var p=pick(c[1],c[0]);if(!p)return '';
+      return '<button class="cat" data-act="filter" data-key="'+c[0]+'"><span class="circ" style="background-image:url(\''+p.cols[0][2]+'\')"></span>'+TYPES[c[0]]+'</button>';
     }).join('');
   }
   function buildPromos(){
     var ps=[
-      {key:'hoodies',id:3,c:'#14161D',h:'Trending Hoodies',t:'Premium fabric hoodies, only ৳749'},
-      {key:'shackets',id:5,c:'#D07AA0',h:'Winter Shackets',t:'Premium fabrics, top-notch quality, ৳1,049'},
-      {key:'polo',id:6,c:'#1F4D3F',h:'Full Sleeve Polos',t:'95% cotton, 5% Lycra, ৳549'}
+      {key:'hoodies',id:3,h:'Trending Hoodies',t:function(n){return 'Premium fabric hoodies, from '+tk(n)}},
+      {key:'shackets',id:5,h:'Winter Shackets',t:function(n){return 'Premium fabrics, top-notch quality, '+tk(n)}},
+      {key:'polo',id:6,h:'Full Sleeve Polos',t:function(n){return '95% cotton, 5% Lycra, '+tk(n)}}
     ];
     $('#promos').innerHTML=ps.map(function(p){
-      return '<button class="promo" data-act="filter" data-key="'+p.key+'"><div><h3>'+p.h+'</h3><p>'+p.t+'</p><span class="go">Shop now</span></div><span class="pimg" style="background-image:url(\''+byId[p.id].cols[0][2]+'\')"></span></button>';
+      var im=pick(p.id,p.key);if(!im)return '';
+      return '<button class="promo" data-act="filter" data-key="'+p.key+'"><div><h3>'+p.h+'</h3><p>'+p.t(minPrice(p.key))+'</p><span class="go">Shop now</span></div><span class="pimg" style="background-image:url(\''+im.cols[0][2]+'\')"></span></button>';
     }).join('');
   }
 
@@ -671,16 +669,17 @@ footer .about{color:var(--foot-muted);max-width:21rem}
       var col=colorOf(p);
       var wished=state.wish.indexOf(p.id)>-1;
       var off=pct(p);
-      return '<article class="card" data-card="'+p.id+'">'
+      return '<article class="card'+(p.soldout?' so':'')+'" data-card="'+p.id+'">'
         +'<div class="tile">'
+        +(p.soldout?'<span class="sold">Sold out</span>':'')
         +(off?'<span class="tg off">-'+off+'%</span>':'')+(p.tag?'<span class="tg'+(off?' second':'')+'">'+p.tag+'</span>':'')
         +'<button class="wish" data-act="wish" data-id="'+p.id+'" aria-pressed="'+wished+'" aria-label="Add to wishlist"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>'
         +photo(col[2],p.name+' in '+col[0])
         +(p.cols.length>1?'<div class="sw" role="group" aria-label="Colour">'+p.cols.map(function(c){return '<button style="--sc:'+c[1]+'" data-act="color" data-id="'+p.id+'" data-name="'+c[0]+'" data-img="'+c[2]+'" aria-pressed="'+(c[0]===col[0])+'" aria-label="'+c[0]+'" title="'+c[0]+'"></button>'}).join('')+'</div>':'')
-        +'</div><div class="info"><h3>'+p.name+'</h3><p class="note">'+p.note+'</p>'
+        +'</div><div class="info"><h3>'+p.name+'</h3><p class="note">'+(p.note||'')+'</p>'
         +'<div class="sz" role="group" aria-label="Size">'+SIZES[p.sz].map(function(s){return '<button data-act="size" data-id="'+p.id+'" data-size="'+s+'" aria-pressed="'+(s===sel)+'">'+s+'</button>'}).join('')+'</div>'
         +(p.old?'<span class="save">Save '+money(p.old-p.price)+'</span>':'')+'<div class="buy"><div class="pr"><b>'+money(p.price)+'</b>'+(p.old?'<s>'+money(p.old)+'</s>':'')+'</div>'
-        +'<button class="cartbtn" data-act="add" data-id="'+p.id+'" aria-label="Add '+p.name+' to cart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2 11h10l2-8H7M12 7v5M9.5 9.5h5"/><circle cx="9" cy="19" r="1.2"/><circle cx="17" cy="19" r="1.2"/></svg></button></div>'
+        +'<button class="cartbtn" data-act="add" data-id="'+p.id+'"'+(p.soldout?' disabled':'')+' aria-label="'+(p.soldout?p.name+' is sold out':'Add '+p.name+' to cart')+'"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2 11h10l2-8H7M12 7v5M9.5 9.5h5"/><circle cx="9" cy="19" r="1.2"/><circle cx="17" cy="19" r="1.2"/></svg></button></div>'
         +'</div></article>';
     }).join('');
   }
@@ -725,7 +724,9 @@ footer .about{color:var(--foot-muted);max-width:21rem}
     $('#free').innerHTML=(left>0?'Add <b>'+money(left)+'</b> more to get free delivery':'<b>You\u2019ve unlocked free delivery</b>')+'<div class="track"><i style="width:'+Math.min(100,s/FREE_AT*100)+'%"></i></div>';
   }
   function add(id){
-    var p=byId[id],size=state.sizes[id]||defSize(p),cn=colorOf(p)[0];
+    var p=byId[id];
+    if(!p||p.soldout){toast('Sorry, this item is sold out');return}
+    var size=state.sizes[id]||defSize(p),cn=colorOf(p)[0];
     var line=state.cart.filter(function(l){return l.id===id&&l.size===size&&(l.color||p.cols[0][0])===cn})[0];
     if(line)line.qty++;else state.cart.push({id:id,size:size,color:cn,qty:1});
     save();renderCounts(true);renderCart();
@@ -802,8 +803,29 @@ footer .about{color:var(--foot-muted);max-width:21rem}
   $('#q').addEventListener('input',function(e){state.q=e.target.value;renderGrid()});
   $('#sort').addEventListener('change',function(e){state.sort=e.target.value;renderGrid()});
 
-  buildNav();buildHero();buildCats();buildPromos();
-  renderChips();renderGrid();renderCounts(false);renderCart();
+  /* products come from products.json (edited through admin.html) */
+  function start(list){
+    P=(list||[]).filter(function(p){return p&&p.id&&p.name&&TYPES[p.type]&&SIZES[p.sz]&&p.cols&&p.cols.length});
+    byId={};P.forEach(function(p){byId[p.id]=p});
+    loadSaved();
+    buildNav();buildHero();buildCats();buildPromos();
+    renderChips();renderGrid();renderCounts(false);renderCart();
+  }
+  function failed(){
+    var saved=null;
+    try{saved=JSON.parse(localStorage.getItem('th-products')||'null')}catch(e){}
+    if(saved&&saved.length){start(saved);return}
+    $('#grid').innerHTML='<div class="empty"><h3>Could not load products</h3><p>Please check your internet connection and try again.</p><p style="margin-top:1rem"><button class="btn sec" onclick="location.reload()">Try again</button></p></div>';
+  }
+  buildNav();renderChips();renderCounts(false);
+  $('#grid').innerHTML='<div class="empty"><p>Loading products…</p></div>';
+  fetch('products.json?v='+Date.now(),{cache:'no-store'}).then(function(r){
+    if(!r.ok)throw new Error('http '+r.status);
+    return r.json();
+  }).then(function(list){
+    try{localStorage.setItem('th-products',JSON.stringify(list))}catch(e){}
+    start(list);
+  }).catch(failed);
 })();
 </script>
 </body>
